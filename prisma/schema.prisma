@@ -1,0 +1,62 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Member {
+  id         Int      @id @default(autoincrement())
+  memberId   Int      @unique
+  name       String
+  password   String
+  phone      String
+  category   Category
+  joinDate   DateTime @default(now())
+  expireDate DateTime
+  status     Status   @default(ACTIVE)
+  role       Role     @default(MEMBER)
+  updatedAt  DateTime @updatedAt
+  visit      Visit[]
+  payment    Payment[]
+}
+
+enum Category {
+  REGULAR
+}
+
+enum Status {
+  ACTIVE
+  INACTIVE
+  WARNING
+}
+
+enum Role {
+  MEMBER
+  ADMIN
+}
+
+model Visit {
+  id        Int      @id @default(autoincrement())
+  memberId  Int
+  member    Member   @relation(fields: [memberId], references: [memberId], onDelete: Cascade)
+  visitedAt DateTime @default(now())
+}
+
+model Payment {
+  id        Int      @id @default(autoincrement())
+  amount    Int
+  name      String
+  memberId  Int
+  member    Member   @relation(fields: [memberId], references: [memberId], onDelete: Cascade)
+  paymentAt DateTime @default(now())
+  method    Method
+}
+
+enum Method {
+  QR
+  CASH
+  TRANSFER
+}
