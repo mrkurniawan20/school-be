@@ -8,7 +8,7 @@ const PORT = 3451;
 
 app.use(express.json());
 app.use(cors({
-  origin: ['http://localhost:5174', 'http://localhost:5173', 'https://school-fe-hazel.vercel.app/' ],
+  origin: ['http://localhost:5174', 'http://localhost:5173', 'https://school-fe-hazel.vercel.app' ],
   methods: ['GET', 'POST', 'PATCH', 'DELETE', 'OPTIONS'],
   allowedHeaders: ['Content-Type', 'Authorization'],
   credentials: true,
